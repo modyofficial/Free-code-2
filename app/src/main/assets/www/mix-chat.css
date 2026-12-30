@@ -1,0 +1,16 @@
+.bottom-nav,.mini{display:none!important}
+:root{--nav-h:0px}
+.app-shell:has(.chat-mode){background:linear-gradient(#000 55%,#0b3d91 90%,#6fa8f0)}
+.orb{width:150px;height:150px;margin:0 auto 28px;border-radius:50%;background:conic-gradient(transparent,#1e7bff,#bfe3ff,#8a5cff,transparent 80%);-webkit-mask:radial-gradient(circle,transparent 50%,#000 70%);animation:orb 7s linear infinite}
+@keyframes orb{to{transform:rotate(360deg)}}
+.chat-empty h3{font-size:30px;line-height:1.25}
+.chat-composer{margin:8px 12px;border-radius:30px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.voted{background:#1e7bff!important}
+/* لوجوهات SVG السوداء كانت مختفية على الخلفية الغامقة */
+.pc-logo,#pmLogo,.hero img{background:#fff;padding:4px;border-radius:10px;box-sizing:border-box}
+.pc-logo{width:30px;height:30px}
+.drawer{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5)}
+.drawer[hidden]{display:none}
+.drawer aside{width:80%;max-width:320px;height:100%;box-sizing:border-box;overflow-y:auto;background:#212121;padding:calc(var(--sat) + 20px) 18px calc(var(--sab) + 20px)}
+.drawer aside>button{display:block;width:100%;text-align:start;background:none;border:0;color:#fff;font-size:17px;padding:13px 4px}
+.drawer aside>.new{background:#3b82f6;border-radius:999px;text-align:center;margin-top:16px}

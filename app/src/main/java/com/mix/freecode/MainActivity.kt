@@ -71,6 +71,13 @@ class MainActivity : AppCompatActivity() {
         filePathCallback = null
     }
 
+    private val voiceLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        result.data?.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)
+            ?.firstOrNull()?.let { emitJs("window.onVoice(${jsonQuote(it)})") }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -212,6 +219,17 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun getPref(key: String): String {
             return prefs.getString(key, "") ?: ""
+        }
+
+        @JavascriptInterface
+        fun startVoice() {
+            runOnUiThread {
+                val i = Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                    .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, "free_form")
+                    .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, "ar-EG")
+                try { voiceLauncher.launch(i) }
+                catch (e: android.content.ActivityNotFoundException) { toast("خدمة التعرف على الصوت مش موجودة") }
+            }
         }
 
         @JavascriptInterface

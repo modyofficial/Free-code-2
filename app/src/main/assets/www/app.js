@@ -636,8 +636,9 @@
     if (!s || !s.messages.length) {
       wrap.innerHTML = `
         <div class="chat-empty">
-          <img src="mix-logo.png" alt="Mix" />
-          <h3>${t("empty_chat_title")}</h3>
+          <div class="orb"></div>
+          <small>Hello 👋</small>
+          <h3 dir="ltr">How can I help<br>you today?</h3>
           <p>${t("empty_chat_desc")}</p>
           <div class="suggest">${(state.lang === "ar" ? ["اشرح الكود ده", "صلّح الخطأ ده", "حلل الصورة دي"] : ["Explain this code", "Fix this bug", "Analyze this image"]).map(x => `<button type="button">${x}</button>`).join("")}</div>
         </div>`;
@@ -653,7 +654,7 @@
         <div class="msg-bubble assistant" data-midx="${idx}">
           <div class="msg-meta">
             <span>${escapeHtml(m.model || "Mix Free Code")}</span>
-            <span class="msg-actions"><button class="msg-copy-btn" type="button" data-copy-idx="${idx}">${t("copy")}</button><button class="msg-copy-btn" type="button" data-share="${idx}">⇪</button>${idx === s.messages.length - 1 ? '<button class="msg-copy-btn" type="button" data-regen="1">↻</button>' : ""}</span>
+            <span class="msg-actions"><button class="msg-copy-btn" type="button" data-copy-idx="${idx}">${t("copy")}</button><button class="msg-copy-btn" type="button" data-share="${idx}">⇪</button><button class="msg-copy-btn" type="button" data-vote="1">👍</button><button class="msg-copy-btn" type="button" data-vote="-1">👎</button><button class="msg-copy-btn" type="button" data-edit="${idx}">✎</button>${idx === s.messages.length - 1 ? '<button class="msg-copy-btn" type="button" data-regen="1">↻</button>' : ""}</span>
           </div>
           <div class="msg-content">${renderMarkdown(m.content || (m.streaming ? "..." : ""))}</div>
         </div>`;
@@ -665,6 +666,12 @@
 
   function bindCopyButtons(container, session) {
     container.querySelectorAll("[data-share]").forEach(b => b.onclick = () => BRIDGE?.shareText?.("Mix Free Code", session.messages[Number(b.dataset.share)].content));
+    container.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => { b.parentNode.querySelectorAll("[data-vote]").forEach(x => x.classList.toggle("voted", x === b)); });
+    container.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => {
+      const q = session.messages.slice(0, Number(b.dataset.edit)).reverse().find(m => m.role === "user");
+      const i = document.getElementById("chatInput");
+      if (q) { i.value = q.content; i.focus(); }
+    });
     container.querySelectorAll("[data-regen]").forEach(b => b.onclick = regenerate);
     container.querySelectorAll("[data-copy-idx]").forEach(btn => {
       btn.addEventListener("click", () => {
